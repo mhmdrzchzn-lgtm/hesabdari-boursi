@@ -1,0 +1,11 @@
+{
+  "name": "حسابداری بورسی",
+  "short_name": "حسابداری بورسی",
+  "description": "دستیار آفلاین حسابداری سهام، صندوق کالا و صندوق اهرمی",
+  "start_url": "./hesabdari-boursi.html",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#157347",
+  "dir": "rtl",
+  "lang": "fa"
+}

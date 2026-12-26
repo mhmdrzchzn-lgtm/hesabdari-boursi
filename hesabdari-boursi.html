@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#157347" />
+  <title>حسابداری بورسی | دستیار آفلاین چندنفری</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-soft: #eef3f0;
+      --primary: #157347;
+      --primary-dark: #0f5635;
+      --primary-light: #e6f4ec;
+      --text: #1c2420;
+      --muted: #5c6b63;
+      --border: #dfe6e2;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --shadow: 0 2px 10px rgba(16, 40, 28, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.55;
+    }
+
+    /* هدر بالایی سبز مشابه نمونه */
+    .top-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 3px 12px rgba(15, 86, 53, 0.22);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .count-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .main-wrap {
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    /* نوار انتخاب سریع ۵ فرد + افراد جدید */
+    .quick-people-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+    }
+
+    .person-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: 0.15s;
+    }
+
+    .person-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .person-chip img,
+    .chip-fallback {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .person-chip.active .chip-fallback {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* کارت خلاصه فرد فعال و عکس پروفایل */
+    .active-person-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .person-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .avatar-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-initials {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .photo-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      border-color: #bfe3cf;
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      border-color: #fecaca;
+      color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    /* شبکه‌های شاخص مالی */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    /* کادر جستجو و فیلترها شبیه تصویر نمونه */
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* کارت‌های معاملات و دارایی‌ها */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+    }
+
+    .trade-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .trade-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .trade-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .trade-symbol {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .badge-neg {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin: 10px 0;
+      font-size: 0.8rem;
+    }
+
+    .trade-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      margin-top: 8px;
+    }
+
+    /* فرم‌ها و مودال ثبت معامله */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .field input:disabled {
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    /* دکمه شناور سبز مشابه تصویر نمونه */
+    .fab-btn {
+      position: fixed;
+      bottom: 74px;
+      left: 16px;
+      z-index: 25;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(21, 115, 71, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ناوبری پایین صفحه */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    /* مودال */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+      box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 18px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c2420;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 70;
+      display: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarSelected(event)" />
+  <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="importBackupJson(event)" />
+
+  <div id="toast" class="toast"></div>
+
+  <header class="top-header">
+    <div class="header-row">
+      <div class="brand-box">
+        <div class="brand-icon">📈</div>
+        <div>
+          <h1 class="brand-title">حسابداری بورسی</h1>
+          <div class="brand-sub">دستیار آفلاین سهام، صندوق کالا و صندوق اهرمی • همه مبالغ به ریال</div>
+        </div>
+      </div>
+      <div class="count-pill" id="headerStatsPill">۵ نفر • ۰ معامله</div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- نوار افقی انتخاب سریع افراد -->
+    <div class="quick-people-strip" id="quickPeopleStrip"></div>
+
+    <!-- کارت شخص فعال و عکس پروفایل -->
+    <section class="active-person-card" id="activePersonCard"></section>
+
+    <!-- تب ۱: معاملات و پرتفوی -->
+    <section id="tab-trades" class="tab-view">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="tradeSearchInput" placeholder="جستجو بر اساس نام سهم/صندوق، نماد یا یادداشت..." oninput="renderTradesTab()" />
+      </div>
+
+      <div class="chips-row" id="tradeFilterChips">
+        <button class="filter-chip active" data-filter="all" onclick="setTradeFilter('all')">همه</button>
+        <button class="filter-chip" data-filter="stock" onclick="setTradeFilter('stock')">سهام بورس</button>
+        <button class="filter-chip" data-filter="commodity" onclick="setTradeFilter('commodity')">صندوق کالا</button>
+        <button class="filter-chip" data-filter="leveraged" onclick="setTradeFilter('leveraged')">صندوق اهرمی</button>
+        <button class="filter-chip" data-filter="legacy_sell" onclick="setTradeFilter('legacy_sell')">فروش دارایی قدیمی</button>
+        <button class="filter-chip" data-filter="profit" onclick="setTradeFilter('profit')">سودده</button>
+        <button class="filter-chip" data-filter="loss" onclick="setTradeFilter('loss')">زیان‌ده</button>
+      </div>
+
+      <div id="portfolioSummaryCard" class="card"></div>
+      <div id="tradesListContainer"></div>
+    </section>
+
+    <!-- تب ۲: کیف پول و سود مرکب -->
+    <section id="tab-wallet" class="tab-view" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">واریز و برداشت کیف پول شخص فعال</h2>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label>نوع تراکنش</label>
+            <select id="cashType">
+              <option value="deposit">واریز وجه به کیف پول</option>
+              <option value="withdraw">برداشت وجه از کیف پول</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>مبلغ (ریال)</label>
+            <input type="number" id="cashAmount" min="1" step="any" placeholder="مثلاً 100000000" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>توضیحات (اختیاری)</label>
+          <input type="text" id="cashNote" placeholder="مثلاً واریز سرمایه اولیه یا برداشت سود" />
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="addCashEntry()">ثبت تراکنش کیف پول</button>
+        </div>
+      </div>
+
+      <div id="compoundDetailCard" class="card"></div>
+
+      <div class="card">
+        <h2 class="card-title">سوابق واریز و برداشت</h2>
+        <div id="cashLogsContainer"></div>
+      </div>
+    </section>
+
+    <!-- تب ۳: افراد و کارمزدها -->
+    <section id="tab-people" class="tab-view" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">افزودن شخص جدید به سیستم</h2>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label>نام و نام خانوادگی شخص جدید</label>
+            <input type="text" id="newPersonNameInput" placeholder="مثلاً: سارا محمدی" />
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%;" onclick="addNewPerson()">+ ایجاد پروفایل شخص جدید</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="personSettingsCard"></div>
+
+      <div class="card">
+        <h2 class="card-title">مقایسه جداگانه همه افراد</h2>
+        <div id="allPeopleComparisonContainer"></div>
+      </div>
+    </section>
+
+    <!-- تب ۴: ابزار و بکاپ -->
+    <section id="tab-backup" class="tab-view" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">پشتیبان‌گیری و بازیابی اطلاعات آفلاین</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+          تمامی پروفایل‌ها، عکس‌ها، معاملات و واریز/برداشت‌ها به‌صورت محلی در مرورگر ذخیره می‌شوند. برای امنیت بیشتر، نسخه پشتیبان JSON را ذخیره کنید.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-primary" onclick="exportBackupJson()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+          <button class="btn btn-soft" onclick="document.getElementById('backupFileInput').click()">⬆️ بازیابی از فایل پشتیبان</button>
+          <button class="btn btn-danger" onclick="resetToFiveCleanProfiles()">🔄 بازنشانی به ۵ پروفایل خالی اولیه</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab-btn" onclick="openTradeModal()">+ ثبت معامله جدید</button>
+
+  <!-- منوی پایین صفحه -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="trades" onclick="switchTab('trades')">
+      <span class="nav-icon">📊</span>
+      <span>معاملات</span>
+    </button>
+    <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">
+      <span class="nav-icon">💰</span>
+      <span>کیف پول</span>
+    </button>
+    <button class="nav-btn" data-tab="people" onclick="switchTab('people')">
+      <span class="nav-icon">👥</span>
+      <span>افراد</span>
+    </button>
+    <button class="nav-btn" data-tab="backup" onclick="switchTab('backup')">
+      <span class="nav-icon">💾</span>
+      <span>بکاپ</span>
+    </button>
+  </nav>
+
+  <!-- مودال ثبت / ویرایش معامله -->
+  <div class="modal-backdrop" id="tradeModal" onclick="handleBackdropClick(event)">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="card-title" style="margin:0;" id="tradeModalTitle">ثبت معامله جدید</h2>
+        <button class="btn btn-sm" onclick="closeTradeModal()">✕ بستن</button>
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div class="field">
+          <label>نوع دارایی</label>
+          <select id="tradeAssetType" onchange="updateFeePreview()">
+            <option value="stock">سهام بورس</option>
+            <option value="commodity">صندوق کالا (طلا / نقره)</option>
+            <option value="leveraged">صندوق اهرمی</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>نوع ثبت معامله</label>
+          <select id="tradeMode" onchange="handleTradeModeChange()">
+            <option value="roundtrip">خرید و فروش (محاسبه سود خالص)</option>
+            <option value="legacy_sell">فروش داراییِ از قبل موجود (سرمایه اولیه)</option>
+            <option value="buy_only">فقط خرید (ورود به پرتفوی)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid form-grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>اسم سهم یا صندوق</label>
+          <input type="text" id="tradeName" placeholder="مثلاً: صندوق طلای عیار یا فولاد مبارکه" />
+        </div>
+        <div class="field">
+          <label>نماد</label>
+          <input type="text" id="tradeSymbol" placeholder="مثلاً: عیار، اهرم، فولاد" />
+        </div>
+      </div>
+
+      <div class="form-grid form-grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>تعداد / واحد</label>
+          <input type="number" id="tradeQty" min="1" step="any" value="100" oninput="updateFeePreview()" />
+        </div>
+        <div class="field">
+          <label>تاریخ معامله</label>
+          <input type="date" id="tradeDate" />
+        </div>
+      </div>
+
+      <div class="form-grid form-grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>قیمت خرید هر واحد (ریال)</label>
+          <input type="number" id="tradeBuyPrice" min="0" step="any" placeholder="مثلاً 50000" oninput="updateFeePreview()" />
+        </div>
+        <div class="field">
+          <label>قیمت فروش هر واحد (ریال)</label>
+          <input type="number" id="tradeSellPrice" min="0" step="any" placeholder="مثلاً 56000" oninput="updateFeePreview()" />
+        </div>
+      </div>
+
+      <div class="form-grid form-grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label>کارمزد خرید کل (ریال - خالی = خودکار)</label>
+          <input type="number" id="tradeCustomBuyFee" min="0" step="any" placeholder="خودکار" oninput="updateFeePreview()" />
+        </div>
+        <div class="field">
+          <label>کارمزد فروش کل (ریال - خالی = خودکار)</label>
+          <input type="number" id="tradeCustomSellFee" min="0" step="any" placeholder="خودکار" oninput="updateFeePreview()" />
+        </div>
+      </div>
+
+      <div id="feePreviewBox" class="meta-strip" style="margin-top:12px;"></div>
+
+      <div class="field" style="margin-top:10px;">
+        <label>یادداشت / علت ورود یا خروج (اختیاری)</label>
+        <textarea id="tradeNote" rows="2" placeholder="مثلاً: پله اول، حمایت تکنیکال یا فروش دارایی قدیمی"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="saveTradeForm()">ثبت نهایی معامله</button>
+        <button class="btn" onclick="closeTradeModal()">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'hesabdari_boursi_v1';
+    const DB_NAME = 'HesabdariBoursiDB';
+    const STORE_NAME = 'appStateStore';
+
+    const DEFAULT_FEES = {
+      stockBuy: 0.46,
+      stockSell: 1.15,
+      commodity: 0.12,
+      leveraged: 0.25
+    };
+
+    const ASSET_LABELS = {
+      stock: 'سهام بورس',
+      commodity: 'صندوق کالا',
+      leveraged: 'صندوق اهرمی'
+    };
+
+    const MODE_LABELS = {
+      roundtrip: 'خرید و فروش',
+      legacy_sell: 'فروش دارایی قدیمی',
+      buy_only: 'فقط خرید'
+    };
+
+    let appState = null;
+    let activeTab = 'trades';
+    let tradeFilter = 'all';
+    let editingTradeId = null;
+    let avatarTargetPersonId = null;
+
+    function formatRial(amount) {
+      const rounded = Math.round(Number(amount) || 0);
+      const sign = rounded < 0 ? '-' : '';
+      return sign + Math.abs(rounded).toLocaleString('en-US').replace(/,/g, ',') + ' ریال';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function createPerson(id, name) {
+      return {
+        id,
+        name,
+        avatarDataUrl: '',
+        fees: { ...DEFAULT_FEES },
+        trades: [],
+        cashLogs: []
+      };
+    }
+
+    function createInitialState() {
+      return {
+        activePersonId: 'person_1',
+        people: [
+          createPerson('person_1', 'شخص ۱'),
+          createPerson('person_2', 'شخص ۲'),
+          createPerson('person_3', 'شخص ۳'),
+          createPerson('person_4', 'شخص ۴'),
+          createPerson('person_5', 'شخص ۵')
+        ]
+      };
+    }
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAppState() {
+      try {
+        const db = await openIDB();
+        const data = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const getReq = store.get('mainState');
+          getReq.onsuccess = () => resolve(getReq.result);
+          getReq.onerror = () => reject(getReq.error);
+        });
+        if (data && Array.isArray(data.people) && data.people.length >= 1) {
+          return data;
+        }
+      } catch (_) {}
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.people) && parsed.people.length >= 1) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+
+      return createInitialState();
+    }
+
+    async function persistAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+
+      try {
+        const db = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const putReq = store.put(appState, 'mainState');
+          putReq.onsuccess = () => resolve();
+          putReq.onerror = () => reject(putReq.error);
+        });
+      } catch (_) {}
+    }
+
+    function getActivePerson() {
+      return appState.people.find(p => p.id === appState.activePersonId) || appState.people[0];
+    }
+
+    function computeTradeMetrics(person, trade) {
+      const fees = person.fees || DEFAULT_FEES;
+      const qty = Math.max(0, Number(trade.qty) || 0);
+      const buyPrice = Math.max(0, Number(trade.buyPrice) || 0);
+      const sellPrice = Math.max(0, Number(trade.sellPrice) || 0);
+      const buyGross = qty * buyPrice;
+      const sellGross = qty * sellPrice;
+
+      let buyFee = 0;
+      let sellFee = 0;
+
+      if (trade.mode === 'roundtrip' || trade.mode === 'buy_only') {
+        if (trade.customBuyFee !== '' && trade.customBuyFee !== null && trade.customBuyFee !== undefined) {
+          buyFee = Math.max(0, Number(trade.customBuyFee) || 0);
+        } else {
+          const rate = trade.assetType === 'stock' ? fees.stockBuy : (trade.assetType === 'commodity' ? fees.commodity : fees.leveraged);
+          buyFee = (buyGross * rate) / 100;
+        }
+      }
+
+      if (trade.mode === 'roundtrip' || trade.mode === 'legacy_sell') {
+        if (trade.customSellFee !== '' && trade.customSellFee !== null && trade.customSellFee !== undefined) {
+          sellFee = Math.max(0, Number(trade.customSellFee) || 0);
+        } else {
+          const rate = trade.assetType === 'stock' ? fees.stockSell : (trade.assetType === 'commodity' ? fees.commodity : fees.leveraged);
+          sellFee = (sellGross * rate) / 100;
+        }
+      }
+
+      const totalFee = buyFee + sellFee;
+      let netProfit = 0;
+      let legacyProceeds = 0;
+      let openBuyCost = 0;
+      let cashDelta = 0;
+
+      if (trade.mode === 'roundtrip') {
+        netProfit = (sellGross - sellFee) - (buyGross + buyFee);
+        cashDelta = netProfit;
+      } else if (trade.mode === 'legacy_sell') {
+        legacyProceeds = sellGross - sellFee;
+        netProfit = legacyProceeds;
+        cashDelta = legacyProceeds;
+      } else if (trade.mode === 'buy_only') {
+        openBuyCost = buyGross + buyFee;
+        netProfit = 0;
+        cashDelta = -openBuyCost;
+      }
+
+      const breakEvenSellPrice = qty > 0 ? ((buyGross + buyFee) / qty) : 0;
+
+      return {
+        qty,
+        buyPrice,
+        sellPrice,
+        buyGross,
+        sellGross,
+        buyFee,
+        sellFee,
+        totalFee,
+        netProfit,
+        legacyProceeds,
+        openBuyCost,
+        cashDelta,
+        breakEvenSellPrice
+      };
+    }
+
+    function computePersonSummary(person) {
+      let totalDeposits = 0;
+      let totalWithdrawals = 0;
+
+      for (const c of person.cashLogs || []) {
+        const amt = Math.max(0, Number(c.amount) || 0);
+        if (c.type === 'deposit') totalDeposits += amt;
+        else if (c.type === 'withdraw') totalWithdrawals += amt;
+      }
+
+      let totalFees = 0;
+      let roundtripProfit = 0;
+      let legacyCapital = 0;
+      let openPositionsCost = 0;
+      let cashFromTrades = 0;
+
+      const enrichedTrades = (person.trades || []).map(t => {
+        const m = computeTradeMetrics(person, t);
+        totalFees += m.totalFee;
+        cashFromTrades += m.cashDelta;
+        if (t.mode === 'roundtrip') roundtripProfit += m.netProfit;
+        else if (t.mode === 'legacy_sell') legacyCapital += m.legacyProceeds;
+        else if (t.mode === 'buy_only') openPositionsCost += m.openBuyCost;
+        return { ...t, metrics: m };
+      });
+
+      const freeCash = (totalDeposits - totalWithdrawals) + cashFromTrades;
+      const compoundCapital = (totalDeposits + legacyCapital + roundtripProfit) - totalWithdrawals;
+      const compoundReturnPct = totalDeposits > 0 ? (((compoundCapital - totalDeposits) / totalDeposits) * 100) : 0;
+
+      return {
+        totalDeposits,
+        totalWithdrawals,
+        totalFees,
+        roundtripProfit,
+        legacyCapital,
+        openPositionsCost,
+        freeCash,
+        compoundCapital,
+        compoundReturnPct,
+        enrichedTrades
+      };
+    }
+
+    function triggerAvatarPick(personId) {
+      avatarTargetPersonId = personId || getActivePerson().id;
+      document.getElementById('avatarFileInput').value = '';
+      document.getElementById('avatarFileInput').click();
+    }
+
+    function handleAvatarSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !avatarTargetPersonId) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement('canvas');
+          const maxSize = 240;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h >= w && h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.82);
+
+          const person = appState.people.find(p => p.id === avatarTargetPersonId);
+          if (person) {
+            person.avatarDataUrl = compressed;
+            await persistAppState();
+            renderAll();
+            showToast('عکس پروفایل ذخیره شد');
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function removeAvatar(personId) {
+      const person = appState.people.find(p => p.id === personId);
+      if (!person) return;
+      person.avatarDataUrl = '';
+      await persistAppState();
+      renderAll();
+      showToast('عکس پروفایل حذف شد');
+    }
+
+    async function selectPerson(id) {
+      appState.activePersonId = id;
+      await persistAppState();
+      renderAll();
+    }
+
+    async function addNewPerson() {
+      const input = document.getElementById('newPersonNameInput');
+      const name = (input.value || '').trim();
+      if (!name) return showToast('لطفاً نام شخص جدید را وارد کنید');
+      const id = 'person_' + Date.now();
+      appState.people.push(createPerson(id, name));
+      appState.activePersonId = id;
+      input.value = '';
+      await persistAppState();
+      renderAll();
+      showToast('پروفایل شخص جدید ایجاد شد');
+    }
+
+    async function renameActivePerson() {
+      const input = document.getElementById('editActivePersonName');
+      const val = (input.value || '').trim();
+      if (!val) return showToast('نام شخص نمی‌تواند خالی باشد');
+      const person = getActivePerson();
+      person.name = val;
+      await persistAppState();
+      renderAll();
+      showToast('نام شخص ذخیره شد');
+    }
+
+    async function deleteActivePerson() {
+      if (appState.people.length <= 1) {
+        return showToast('حداقل یک پروفایل باید باقی بماند');
+      }
+      const person = getActivePerson();
+      if (!confirm(`پروفایل «${person.name}» و تمام اطلاعاتش حذف شود؟`)) return;
+      appState.people = appState.people.filter(p => p.id !== person.id);
+      appState.activePersonId = appState.people[0].id;
+      await persistAppState();
+      renderAll();
+      showToast('پروفایل حذف شد');
+    }
+
+    async function savePersonFees() {
+      const person = getActivePerson();
+      person.fees = {
+        stockBuy: Math.max(0, parseFloat(document.getElementById('feeStockBuy').value) || 0),
+        stockSell: Math.max(0, parseFloat(document.getElementById('feeStockSell').value) || 0),
+        commodity: Math.max(0, parseFloat(document.getElementById('feeCommodity').value) || 0),
+        leveraged: Math.max(0, parseFloat(document.getElementById('feeLeveraged').value) || 0)
+      };
+      await persistAppState();
+      renderAll();
+      showToast('نرخ کارمزدهای این شخص ذخیره شد');
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-view').forEach(el => {
+        el.style.display = el.id === 'tab-' + tabName ? 'block' : 'none';
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      renderAll();
+    }
+
+    function setTradeFilter(filterKey) {
+      tradeFilter = filterKey;
+      document.querySelectorAll('#tradeFilterChips .filter-chip').forEach(ch => {
+        ch.classList.toggle('active', ch.dataset.filter === filterKey);
+      });
+      renderTradesTab();
+    }
+
+    function openTradeModal(tradeId = null) {
+      editingTradeId = tradeId;
+      const person = getActivePerson();
+      const modal = document.getElementById('tradeModal');
+
+      if (tradeId) {
+        const found = (person.trades || []).find(t => t.id === tradeId);
+        if (found) {
+          document.getElementById('tradeModalTitle').textContent = 'ویرایش معامله';
+          document.getElementById('tradeAssetType').value = found.assetType || 'stock';
+          document.getElementById('tradeMode').value = found.mode || 'roundtrip';
+          document.getElementById('tradeName').value = found.assetName || '';
+          document.getElementById('tradeSymbol').value = found.symbol || '';
+          document.getElementById('tradeQty').value = found.qty || 1;
+          document.getElementById('tradeDate').value = found.date || new Date().toISOString().slice(0, 10);
+          document.getElementById('tradeBuyPrice').value = found.buyPrice || '';
+          document.getElementById('tradeSellPrice').value = found.sellPrice || '';
+          document.getElementById('tradeCustomBuyFee').value = found.customBuyFee ?? '';
+          document.getElementById('tradeCustomSellFee').value = found.customSellFee ?? '';
+          document.getElementById('tradeNote').value = found.note || '';
+        }
+      } else {
+        document.getElementById('tradeModalTitle').textContent = `ثبت معامله جدید برای ${person.name}`;
+        document.getElementById('tradeAssetType').value = 'stock';
+        document.getElementById('tradeMode').value = 'roundtrip';
+        document.getElementById('tradeName').value = '';
+        document.getElementById('tradeSymbol').value = '';
+        document.getElementById('tradeQty').value = '100';
+        document.getElementById('tradeDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('tradeBuyPrice').value = '';
+        document.getElementById('tradeSellPrice').value = '';
+        document.getElementById('tradeCustomBuyFee').value = '';
+        document.getElementById('tradeCustomSellFee').value = '';
+        document.getElementById('tradeNote').value = '';
+      }
+
+      handleTradeModeChange();
+      updateFeePreview();
+      modal.classList.add('open');
+    }
+
+    function closeTradeModal() {
+      document.getElementById('tradeModal').classList.remove('open');
+      editingTradeId = null;
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'tradeModal') closeTradeModal();
+    }
+
+    function handleTradeModeChange() {
+      const mode = document.getElementById('tradeMode').value;
+      const buyInput = document.getElementById('tradeBuyPrice');
+      const sellInput = document.getElementById('tradeSellPrice');
+      const buyFeeInput = document.getElementById('tradeCustomBuyFee');
+      const sellFeeInput = document.getElementById('tradeCustomSellFee');
+
+      if (mode === 'legacy_sell') {
+        buyInput.value = '';
+        buyInput.disabled = true;
+        buyFeeInput.value = '';
+        buyFeeInput.disabled = true;
+        sellInput.disabled = false;
+        sellFeeInput.disabled = false;
+      } else if (mode === 'buy_only') {
+        sellInput.value = '';
+        sellInput.disabled = true;
+        sellFeeInput.value = '';
+        sellFeeInput.disabled = true;
+        buyInput.disabled = false;
+        buyFeeInput.disabled = false;
+      } else {
+        buyInput.disabled = false;
+        sellInput.disabled = false;
+        buyFeeInput.disabled = false;
+        sellFeeInput.disabled = false;
+      }
+      updateFeePreview();
+    }
+
+    function getDraftTradeFromForm() {
+      return {
+        id: editingTradeId || ('tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        assetType: document.getElementById('tradeAssetType').value,
+        mode: document.getElementById('tradeMode').value,
+        assetName: (document.getElementById('tradeName').value || '').trim(),
+        symbol: (document.getElementById('tradeSymbol').value || '').trim(),
+        qty: parseFloat(document.getElementById('tradeQty').value) || 0,
+        date: document.getElementById('tradeDate').value || new Date().toISOString().slice(0, 10),
+        buyPrice: parseFloat(document.getElementById('tradeBuyPrice').value) || 0,
+        sellPrice: parseFloat(document.getElementById('tradeSellPrice').value) || 0,
+        customBuyFee: document.getElementById('tradeCustomBuyFee').value,
+        customSellFee: document.getElementById('tradeCustomSellFee').value,
+        note: (document.getElementById('tradeNote').value || '').trim()
+      };
+    }
+
+    function updateFeePreview() {
+      const person = getActivePerson();
+      const draft = getDraftTradeFromForm();
+      const m = computeTradeMetrics(person, draft);
+      const box = document.getElementById('feePreviewBox');
+
+      let profitText = formatRial(m.netProfit);
+      if (draft.mode === 'buy_only') profitText = 'موقعیت خرید باز';
+      else if (draft.mode === 'legacy_sell') profitText = 'ورودی سرمایه: ' + formatRial(m.legacyProceeds);
+
+      box.innerHTML = `
+        <div>کارمزد خرید: <strong>${formatRial(m.buyFee)}</strong></div>
+        <div>کارمزد فروش: <strong>${formatRial(m.sellFee)}</strong></div>
+        <div>جمع کارمزد: <strong class="neg">${formatRial(m.totalFee)}</strong></div>
+        <div>نتیجه / سر‌به‌سر: <strong>${profitText}</strong> • سر‌به‌سر: <strong>${formatRial(m.breakEvenSellPrice)}</strong></div>
+      `;
+    }
+
+    async function saveTradeForm() {
+      const draft = getDraftTradeFromForm();
+      if (!draft.assetName && !draft.symbol) {
+        return showToast('لطفاً نام سهم/صندوق یا نماد را وارد کنید');
+      }
+      if (draft.qty <= 0) {
+        return showToast('تعداد باید بزرگ‌تر از صفر باشد');
+      }
+      if ((draft.mode === 'roundtrip' || draft.mode === 'buy_only') && draft.buyPrice <= 0) {
+        return showToast('قیمت خرید را وارد کنید');
+      }
+      if ((draft.mode === 'roundtrip' || draft.mode === 'legacy_sell') && draft.sellPrice <= 0) {
+        return showToast('قیمت فروش را وارد کنید');
+      }
+
+      const person = getActivePerson();
+      if (editingTradeId) {
+        const idx = person.trades.findIndex(t => t.id === editingTradeId);
+        if (idx !== -1) person.trades[idx] = draft;
+      } else {
+        person.trades.unshift(draft);
+      }
+
+      await persistAppState();
+      closeTradeModal();
+      renderAll();
+      showToast('معامله ذخیره شد');
+    }
+
+    async function deleteTrade(tradeId) {
+      if (!confirm('این معامله حذف شود؟')) return;
+      const person = getActivePerson();
+      person.trades = (person.trades || []).filter(t => t.id !== tradeId);
+      await persistAppState();
+      renderAll();
+      showToast('معامله حذف شد');
+    }
+
+    async function addCashEntry() {
+      const type = document.getElementById('cashType').value;
+      const amount = parseFloat(document.getElementById('cashAmount').value) || 0;
+      const note = (document.getElementById('cashNote').value || '').trim();
+      if (amount <= 0) return showToast('مبلغ معتبر وارد کنید');
+
+      const person = getActivePerson();
+      person.cashLogs.unshift({
+        id: 'cash_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type,
+        amount,
+        date: new Date().toISOString().slice(0, 10),
+        note: note || (type === 'deposit' ? 'واریز به کیف پول' : 'برداشت از کیف پول')
+      });
+
+      document.getElementById('cashAmount').value = '';
+      document.getElementById('cashNote').value = '';
+      await persistAppState();
+      renderAll();
+      showToast('تراکنش کیف پول ثبت شد');
+    }
+
+    async function deleteCashLog(cashId) {
+      if (!confirm('این تراکنش حذف شود؟')) return;
+      const person = getActivePerson();
+      person.cashLogs = (person.cashLogs || []).filter(c => c.id !== cashId);
+      await persistAppState();
+      renderAll();
+      showToast('تراکنش حذف شد');
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hesabdari-boursi-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('فایل پشتیبان JSON دانلود شد');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.people) || parsed.people.length === 0) {
+            return showToast('فایل پشتیبان معتبر نیست');
+          }
+          appState = parsed;
+          if (!appState.people.some(p => p.id === appState.activePersonId)) {
+            appState.activePersonId = appState.people[0].id;
+          }
+          await persistAppState();
+          renderAll();
+          showToast('اطلاعات با موفقیت بازیابی شد');
+        } catch (_) {
+          showToast('خطا در خواندن فایل JSON');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    async function resetToFiveCleanProfiles() {
+      if (!confirm('همه اطلاعات فعلی پاک شده و ۵ پروفایل خالی اولیه ساخته شوند؟')) return;
+      appState = createInitialState();
+      await persistAppState();
+      renderAll();
+      showToast('۵ پروفایل خالی اولیه آماده شد');
+    }
+
+    function renderAll() {
+      const activePerson = getActivePerson();
+      const summary = computePersonSummary(activePerson);
+      const totalAllTrades = appState.people.reduce((acc, p) => acc + (p.trades ? p.trades.length : 0), 0);
+
+      document.getElementById('headerStatsPill').textContent =
+        `${appState.people.length} نفر • ${totalAllTrades} معامله`;
+
+      // نوار افقی افراد
+      document.getElementById('quickPeopleStrip').innerHTML = appState.people.map(p => {
+        const isActive = p.id === activePerson.id;
+        const avatarHtml = p.avatarDataUrl
+          ? `<img src="${p.avatarDataUrl}" alt="${p.name}" />`
+          : `<span class="chip-fallback">${(p.name || 'ش').trim().charAt(0)}</span>`;
+        return `
+          <button class="person-chip ${isActive ? 'active' : ''}" onclick="selectPerson('${p.id}')">
+            ${avatarHtml}
+            <span>${p.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      // کارت شخص فعال + دکمه تغییر/حذف عکس پروفایل
+      const avatarContent = activePerson.avatarDataUrl
+        ? `<img src="${activePerson.avatarDataUrl}" alt="${activePerson.name}" />`
+        : `<span class="avatar-initials">${(activePerson.name || 'ش').trim().charAt(0)}</span>`;
+
+      document.getElementById('activePersonCard').innerHTML = `
+        <div class="person-top">
+          <div class="avatar-group">
+            <div class="avatar-frame" title="انتخاب عکس پروفایل" onclick="triggerAvatarPick('${activePerson.id}')">
+              ${avatarContent}
+            </div>
+            <div>
+              <div style="font-weight:800;font-size:1rem;">${activePerson.name}</div>
+              <div class="photo-btns">
+                <button class="btn btn-soft btn-sm" onclick="triggerAvatarPick('${activePerson.id}')">📷 انتخاب / تغییر عکس</button>
+                ${activePerson.avatarDataUrl ? `<button class="btn btn-danger btn-sm" onclick="removeAvatar('${activePerson.id}')">🗑 حذف عکس</button>` : ''}
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);">
+            سرمایه مرکب: <strong class="${summary.compoundCapital >= 0 ? 'pos' : 'neg'}">${formatRial(summary.compoundCapital)}</strong>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">نقدینگی آزاد کیف پول</div>
+            <div class="stat-value ${summary.freeCash >= 0 ? 'pos' : 'neg'}">${formatRial(summary.freeCash)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">سود خالص معاملات</div>
+            <div class="stat-value ${summary.roundtripProfit >= 0 ? 'pos' : 'neg'}">${formatRial(summary.roundtripProfit)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">مجموع کارمزدها</div>
+            <div class="stat-value neg">${formatRial(summary.totalFees)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">فروش دارایی قدیمی</div>
+            <div class="stat-value">${formatRial(summary.legacyCapital)}</div>
+          </div>
+        </div>
+      `;
+
+      renderTradesTab(activePerson, summary);
+      renderWalletTab(activePerson, summary);
+      renderPeopleTab(activePerson, summary);
+    }
+
+    function renderTradesTab(person = getActivePerson(), summary = computePersonSummary(person)) {
+      const q = (document.getElementById('tradeSearchInput').value || '').trim().toLowerCase();
+
+      document.getElementById('portfolioSummaryCard').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
+          <div>
+            <div class="stat-label">سرمایه درگیر در خریدهای باز</div>
+            <div class="stat-value">${formatRial(summary.openPositionsCost)}</div>
+          </div>
+          <div>
+            <div class="stat-label">بازده مرکب نسبت به واریزی‌ها</div>
+            <div class="stat-value ${summary.compoundReturnPct >= 0 ? 'pos' : 'neg'}">${summary.compoundReturnPct.toFixed(2)}٪</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openTradeModal()">+ ثبت معامله</button>
+        </div>
+      `;
+
+      const filtered = summary.enrichedTrades.filter(item => {
+        if (tradeFilter === 'stock' && item.assetType !== 'stock') return false;
+        if (tradeFilter === 'commodity' && item.assetType !== 'commodity') return false;
+        if (tradeFilter === 'leveraged' && item.assetType !== 'leveraged') return false;
+        if (tradeFilter === 'legacy_sell' && item.mode !== 'legacy_sell') return false;
+        if (tradeFilter === 'profit' && !(item.mode === 'roundtrip' && item.metrics.netProfit > 0)) return false;
+        if (tradeFilter === 'loss' && !(item.mode === 'roundtrip' && item.metrics.netProfit < 0)) return false;
+
+        if (!q) return true;
+        const hay = `${item.assetName || ''} ${item.symbol || ''} ${item.note || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const container = document.getElementById('tradesListContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card empty-state">معامله‌ای با این فیلتر برای «${person.name}» ثبت نشده است. دکمه <strong>+ ثبت معامله جدید</strong> را بزنید.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const m = item.metrics;
+        const title = item.assetName || item.symbol || 'دارایی';
+        const sub = item.symbol && item.assetName ? `نماد: ${item.symbol} • تاریخ: ${item.date || '-'}` : `تاریخ: ${item.date || '-'}`;
+        let badgeHtml = `<span class="badge">${ASSET_LABELS[item.assetType] || item.assetType}</span>`;
+        if (item.mode === 'legacy_sell') badgeHtml += ` <span class="badge badge-warn">فروش قدیمی</span>`;
+        else if (item.mode === 'buy_only') badgeHtml += ` <span class="badge">فقط خرید</span>`;
+
+        let resultHtml = '';
+        if (item.mode === 'roundtrip') {
+          const cls = m.netProfit >= 0 ? 'pos' : 'neg';
+          resultHtml = `سود/زیان خالص: <strong class="${cls}">${formatRial(m.netProfit)}</strong>`;
+        } else if (item.mode === 'legacy_sell') {
+          resultHtml = `سرمایه آزادشده: <strong class="pos">${formatRial(m.legacyProceeds)}</strong>`;
+        } else {
+          resultHtml = `مبلغ کل خرید: <strong>${formatRial(m.openBuyCost)}</strong>`;
+        }
+
+        return `
+          <div class="trade-item">
+            <div class="trade-head">
+              <div>
+                <h3 class="trade-name">${title}</h3>
+                <div class="trade-symbol">${sub}</div>
+              </div>
+              <div>${badgeHtml}</div>
+            </div>
+
+            <div class="meta-strip">
+              <div>تعداد: <strong>${Number(m.qty).toLocaleString('en-US')}</strong></div>
+              <div>کارمزد کل: <strong class="neg">${formatRial(m.totalFee)}</strong></div>
+              <div>خرید: <strong>${item.mode === 'legacy_sell' ? 'از قبل موجود' : formatRial(m.buyPrice)}</strong></div>
+              <div>فروش: <strong>${item.mode === 'buy_only' ? '-' : formatRial(m.sellPrice)}</strong></div>
+            </div>
+
+            ${item.note ? `<div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">📝 ${item.note}</div>` : ''}
+
+            <div class="trade-actions">
+              <div style="font-size:0.86rem;">${resultHtml}</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" onclick="openTradeModal('${item.id}')">ویرایش</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteTrade('${item.id}')">حذف</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWalletTab(person = getActivePerson(), summary = computePersonSummary(person)) {
+      document.getElementById('compoundDetailCard').innerHTML = `
+        <h2 class="card-title">وضعیت سود مرکب و جریان نقدی (${person.name})</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">جمع واریزی‌ها</div>
+            <div class="stat-value pos">${formatRial(summary.totalDeposits)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">جمع برداشت‌ها</div>
+            <div class="stat-value neg">${formatRial(summary.totalWithdrawals)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">سرمایه مرکب باقیمانده</div>
+            <div class="stat-value ${summary.compoundCapital >= 0 ? 'pos' : 'neg'}">${formatRial(summary.compoundCapital)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">نقدینگی آزاد فعلی</div>
+            <div class="stat-value ${summary.freeCash >= 0 ? 'pos' : 'neg'}">${formatRial(summary.freeCash)}</div>
+          </div>
+        </div>
+      `;
+
+      const logs = person.cashLogs || [];
+      const container = document.getElementById('cashLogsContainer');
+      if (!logs.length) {
+        container.innerHTML = `<div class="empty-state">هنوز واریز یا برداشتی برای «${person.name}» ثبت نشده است.</div>`;
+        return;
+      }
+
+      container.innerHTML = logs.map(c => `
+        <div class="trade-item" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="badge ${c.type === 'deposit' ? '' : 'badge-neg'}">${c.type === 'deposit' ? 'واریز' : 'برداشت'}</span>
+              <strong style="margin-right:6px;">${formatRial(c.amount)}</strong>
+              <div class="trade-symbol">${c.note} • ${c.date || '-'}</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteCashLog('${c.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPeopleTab(activePerson = getActivePerson(), summary = computePersonSummary(activePerson)) {
+      const fees = activePerson.fees || DEFAULT_FEES;
+      const avatarHtml = activePerson.avatarDataUrl
+        ? `<img src="${activePerson.avatarDataUrl}" alt="${activePerson.name}" style="width:100%;height:100%;object-fit:cover;" />`
+        : `<span class="avatar-initials">${(activePerson.name || 'ش').trim().charAt(0)}</span>`;
+
+      document.getElementById('personSettingsCard').innerHTML = `
+        <h2 class="card-title">تنظیمات پروفایل و کارمزد: ${activePerson.name}</h2>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px;">
+          <div class="avatar-frame" onclick="triggerAvatarPick('${activePerson.id}')">${avatarHtml}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="triggerAvatarPick('${activePerson.id}')">📷 تغییر عکس پروفایل</button>
+            ${activePerson.avatarDataUrl ? `<button class="btn btn-danger btn-sm" onclick="removeAvatar('${activePerson.id}')">🗑 حذف عکس</button>` : ''}
+            ${appState.people.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="deleteActivePerson()">حذف این شخص</button>` : ''}
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label>نام شخص فعال</label>
+            <input type="text" id="editActivePersonName" value="${activePerson.name}" />
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button class="btn btn-soft" style="width:100%;" onclick="renameActivePerson()">ذخیره نام شخص</button>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2" style="margin-top:12px;">
+          <div class="field">
+            <label>کارمزد خرید سهام (٪)</label>
+            <input type="number" id="feeStockBuy" step="0.01" value="${fees.stockBuy}" />
+          </div>
+          <div class="field">
+            <label>کارمزد فروش سهام (٪)</label>
+            <input type="number" id="feeStockSell" step="0.01" value="${fees.stockSell}" />
+          </div>
+          <div class="field">
+            <label>کارمزد صندوق کالا (٪)</label>
+            <input type="number" id="feeCommodity" step="0.01" value="${fees.commodity}" />
+          </div>
+          <div class="field">
+            <label>کارمزد صندوق اهرمی (٪)</label>
+            <input type="number" id="feeLeveraged" step="0.01" value="${fees.leveraged}" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="savePersonFees()">ذخیره نرخ کارمزدهای این شخص</button>
+        </div>
+      `;
+
+      document.getElementById('allPeopleComparisonContainer').innerHTML = appState.people.map(p => {
+        const s = computePersonSummary(p);
+        const av = p.avatarDataUrl
+          ? `<img src="${p.avatarDataUrl}" alt="${p.name}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;" />`
+          : `<span class="chip-fallback" style="width:34px;height:34px;">${(p.name || 'ش').trim().charAt(0)}</span>`;
+        return `
+          <div class="trade-item" style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div style="display:flex;align-items:center;gap:9px;">
+                ${av}
+                <div>
+                  <strong>${p.name}</strong>
+                  <div class="trade-symbol">نقدینگی: <span class="${s.freeCash >= 0 ? 'pos' : 'neg'}">${formatRial(s.freeCash)}</span> • سود خالص: <span class="${s.roundtripProfit >= 0 ? 'pos' : 'neg'}">${formatRial(s.roundtripProfit)}</span></div>
+                </div>
+              </div>
+              <button class="btn btn-sm ${p.id === activePerson.id ? 'btn-primary' : ''}" onclick="selectPerson('${p.id}')">
+                ${p.id === activePerson.id ? 'فعال' : 'انتخاب'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    (async function init() {
+      appState = await loadAppState();
+      if (!appState.people.some(p => p.id === appState.activePersonId)) {
+        appState.activePersonId = appState.people[0].id;
+      }
+      await persistAppState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
