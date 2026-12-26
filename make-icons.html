@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سازنده آیکون PNG</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f4f6f5;
+    margin: 0;
+    padding: 20px;
+    color: #1f2933;
+  }
+  .box {
+    max-width: 640px;
+    margin: auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  h2 {
+    margin-top: 0;
+    color: #157347;
+    font-size: 20px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-copy {
+    background: #157347;
+    color: #fff;
+  }
+  .btn-dl {
+    background: #e9f5ee;
+    color: #157347;
+    border: 1px solid #157347;
+  }
+  textarea {
+    width: 100%;
+    height: 290px;
+    box-sizing: border-box;
+    direction: ltr;
+    text-align: left;
+    font-family: monospace;
+    font-size: 13px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd2d9;
+    background: #f8fafc;
+  }
+  .status {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #157347;
+    min-height: 22px;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>ساخت آیکون‌های PNG حسابداری بورسی</h2>
+  <div class="btn-row">
+    <button class="btn-copy" onclick="copySource()">کپی کل کد</button>
+    <button class="btn-dl" onclick="downloadIcons()">دانلود icon-192 و icon-512</button>
+  </div>
+  <textarea id="codeBox" readonly><!DOCTYPE html>
+<html>
+<body>
+<button onclick="go()" style="padding:16px 24px;font-size:18px;background:#157347;color:#fff;border:none;border-radius:10px;">ساخت و دانلود آیکون‌ها</button>
+<script>
+function makeIcon(size, filename) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#157347';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `bold ${Math.round(size * 0.32)}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('بورس', size / 2, size / 2);
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = canvas.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+function go() {
+  makeIcon(192, 'icon-192.png');
+  setTimeout(() => makeIcon(512, 'icon-512.png'), 600);
+}
+</script>
+</body>
+</html></textarea>
+  <div class="status" id="statusMsg"></div>
+</div>
+
+<script>
+function copySource() {
+  const box = document.getElementById('codeBox');
+  const status = document.getElementById('statusMsg');
+  const text = box.value;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      status.textContent = 'کد با موفقیت کپی شد!';
+    }).catch(() => {
+      fallbackCopy(box, status);
+    });
+  } else {
+    fallbackCopy(box, status);
+  }
+}
+
+function fallbackCopy(box, status) {
+  box.select();
+  box.setSelectionRange(0, box.value.length);
+  try {
+    document.execCommand('copy');
+    status.textContent = 'کد با موفقیت کپی شد!';
+  } catch (e) {
+    status.textContent = 'کپی خودکار انجام نشد؛ متن داخل کادر انتخاب شده است.';
+  }
+}
+
+function makeIcon(size, filename) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#157347';
